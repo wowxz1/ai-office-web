@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 비서실</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./config.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">AI OFFICE</p>
+          <h1>AI 비서실</h1>
+        </div>
+        <button id="logout-button" class="ghost-button" type="button" hidden>로그아웃</button>
+      </header>
+
+      <section id="login-screen" class="card login-card" aria-labelledby="login-title">
+        <h2 id="login-title">로그인</h2>
+        <p>허용된 Google 계정으로 로그인하면 비서실을 사용할 수 있어요.</p>
+        <div id="google-login-button"></div>
+        <p id="login-status" class="status" role="status"></p>
+      </section>
+
+      <section id="office-screen" hidden>
+        <nav class="tabs" aria-label="비서실 화면">
+          <button id="tab-directive" class="tab is-active" type="button">비서실 지시</button>
+          <button id="tab-chat" class="tab" type="button">에이전트 채팅방</button>
+        </nav>
+
+        <section id="panel-directive" class="card" aria-labelledby="directive-title">
+          <h2 id="directive-title">비서실 지시</h2>
+          <label class="field">
+            <span>누구에게 보낼까요?</span>
+            <select id="directive-target">
+              <option value="web">메타 뮤즈</option>
+              <option value="pickle">피클 AI</option>
+              <option value="agent-room">에이전트 채팅방</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>지시 내용</span>
+            <textarea id="directive-message" rows="4" placeholder="예: 이번 주 할 일을 정리해줘"></textarea>
+          </label>
+          <button id="directive-send" class="primary-button" type="button">1회 질문 보내기</button>
+          <p id="directive-status" class="status" role="status"></p>
+          <h3>받은 답장</h3>
+          <div id="directive-replies" class="reply-list" aria-live="polite"></div>
+        </section>
+
+        <section id="panel-chat" class="card" aria-labelledby="chat-title" hidden>
+          <div class="chat-heading">
+            <h2 id="chat-title">에이전트 채팅방</h2>
+            <p id="chat-status" class="status" role="status"></p>
+          </div>
+          <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
+
+          <div class="meeting-controls">
+            <div class="segmented" role="group" aria-label="질문 방식">
+              <button id="mode-single" class="segment is-active" type="button">💬 1회 질문</button>
+              <button id="mode-meeting" class="segment" type="button">🤝 자동 회의</button>
+            </div>
+            <div id="turn-pills" class="turn-pills" role="group" aria-label="회의 턴 수" hidden>
+              <button class="pill" type="button" data-turns="4">4턴</button>
+              <button class="pill" type="button" data-turns="6">6턴</button>
+              <button class="pill" type="button" data-turns="8">8턴</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span id="chat-input-label">메시지</span>
+            <textarea id="chat-message" rows="3" placeholder="뮤즈에게 물어보세요"></textarea>
+          </label>
+          <button id="chat-send" class="primary-button" type="button">보내기</button>
+        </section>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

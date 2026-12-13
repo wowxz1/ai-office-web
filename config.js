@@ -1,0 +1,6 @@
+// 배포할 때 아래 두 값만 실제 값으로 바꿉니다.
+// 여기에 비밀 키를 넣으면 안 됩니다. 클라이언트 ID와 릴레이 주소만 넣습니다.
+window.AI_OFFICE_CONFIG = {
+  GOOGLE_CLIENT_ID: "여기에-Google-클라이언트-ID",
+  RELAY_URL: "https://여기에-Render-릴레이-주소",
+};
